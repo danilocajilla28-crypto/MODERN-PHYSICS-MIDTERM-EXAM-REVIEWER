@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Physics Midterm Study Portal</title>
+    <style>
+        :root {
+            /* Theme: Deep Space Navy & Cosmic Purple */
+            --primary: #6366f1; /* Indigo */
+            --dark-primary: #3730a3; /* Deep Indigo */
+            --accent: #ec4899; /* Pink/Red */
+            --bg-gradient-1: #0f172a; /* Deep Space Slate */
+            --bg-gradient-2: #2e1065; /* Deep Purple */
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --text-main: #1e293b;
+            --text-secondary: #475569;
+            --correct-bg: #dcfce7;
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2;
+            --wrong-text: #b91c1c;
+            --shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1100px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-icon-btn {
+            background: rgba(99, 102, 241, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: none; /* Hidden on main menus */
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark-primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: var(--dark-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .header-titles h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--dark-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-titles p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+            display: none;
+        }
+
+        /* NAVIGATION TABS */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--text-secondary);
+            padding: 10px 25px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .nav-btn:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--dark-primary);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(99, 102, 241, 0.2); 
+            border-radius: 10px; 
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: rgba(99, 102, 241, 0.4); }
+
+        /* VIEWS */
+        .section {
+            display: none;
+            padding: 35px 40px;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* MENU GRIDS (For Quiz Selection) */
+        .menu-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.2);
+            border-bottom-color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--dark-primary);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(55, 48, 163, 0.4);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(55, 48, 163, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark-primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateX(-4px);
+        }
+
+        /* REVIEWER STYLES */
+        .reviewer-content h2 {
+            color: var(--dark-primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .reviewer-content h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .reviewer-content p, .reviewer-content li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .reviewer-content th, .reviewer-content td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .reviewer-content th {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .reviewer-content tr:last-child td { border-bottom: none; }
+        .reviewer-content tr:nth-child(even) { background-color: #f8fafc; }
+
+        .reviewer-content ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .formula {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
+            display: inline-block;
+            margin: 5px 0;
+            color: var(--dark-primary);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        /* QUIZ ONE-BY-ONE UI */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: #fff;
+            border: 2px solid #f1f5f9;
+            padding: 18px 22px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: #eef2ff;
+            transform: translateX(4px);
+        }
+
+        .option.selected:not(.disabled) {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: #28a745;
+            color: var(--correct-text);
+        }
+
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: #dc3545;
+            color: var(--wrong-text);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .option input {
+            margin-top: 4px;
+            margin-right: 15px;
+            transform: scale(1.2);
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 65px;
+        }
+
+        .feedback {
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid rgba(21, 128, 61, 0.2);
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: var(--wrong-bg);
+            color: var(--wrong-text);
+            border: 1px solid rgba(185, 28, 28, 0.2);
+        }
+
+        /* IDENTIFICATION STYLES */
+        .ident-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ident-input-group input {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1.15rem;
+            background: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .ident-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .ident-answer {
+            display: none;
+            color: var(--dark-primary);
+            font-weight: 700;
+            background: #e0e7ff;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 20px;
+            border: 1px solid #bae6fd;
+            font-size: 1.2rem;
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .self-grade-container {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .self-grade-container p {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .grade-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .grade-btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        .grade-btn.yes {
+            background-color: #10b981; /* Emerald green */
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .grade-btn.no {
+            background-color: #ef4444; /* Red */
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* RESULTS UI */
+        .results-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: #fff;
+            border: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .score-val {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            .section { padding: 25px 20px; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .header-titles p { font-size: 0.85rem; }
+            .nav-btn { padding: 8px 15px; font-size: 0.95rem; }
+            .question-box { font-size: 1.15rem; }
+            .option { font-size: 1rem; padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button id="home-icon-btn" class="home-icon-btn" onclick="goBackToMenu()" title="Back to Main Tabs">⌂</button>
+                <div class="header-titles">
+                    <h1>Modern Physics</h1>
+                    <p>Relativity & Quantum Photons</p>
+                </div>
+            </div>
+            <div id="live-score" class="stats-badge">Score: 0 / 0</div>
+        </header>
+
+        <nav id="main-nav">
+            <button class="nav-btn active" onclick="switchMainTab('reviewer')">Concept Reviewer</button>
+            <button class="nav-btn" onclick="switchMainTab('mcq-menu')">Multiple Choice</button>
+            <button class="nav-btn" onclick="switchMainTab('ident-menu')">Identification</button>
+        </nav>
+
+        <main id="main-content">
+            <!-- SECTION 1: CONCEPT REVIEWER -->
+            <section id="reviewer" class="section active reviewer-content">
+                <h2>Chapter 37: Relativity</h2>
+                <p>Classical (Newtonian) mechanics describes the macroscopic world at low speeds but fails near the speed of light (c). Special relativity redefines space, time, and momentum.</p>
+
+                <h3>37.1 Invariance of Physical Laws</h3>
+                <ul>
+                    <li><strong>Problem with Classical Physics:</strong> Newtonian mechanics obeys Galilean relativity (laws are identical in inertial frames), but Maxwell's equations predicted a fixed speed of light <em>c = 1 / &radic;(&mu;₀&epsilon;₀)</em>. The Michelson-Morley experiment proved the speed of light does not change depending on observer motion.</li>
+                    <li><strong>Einstein's Postulates (1905):</strong>
+                        <ol>
+                            <li><strong>Principle of Relativity:</strong> The laws of physics are identical in all inertial frames of reference. There is no absolute frame of rest.</li>
+                            <li><strong>Constancy of the Speed of Light:</strong> The speed of light in a vacuum, <em>c</em>, is the same in all inertial frames, regardless of the relative motion of the source or observer.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <h3>37.2 Relativity of Simultaneity</h3>
+                <ul>
+                    <li><strong>Core Concept:</strong> Time is not absolute. Events simultaneous in one frame are not simultaneous in a second frame moving relative to the first.</li>
+                    <li><strong>The Train Paradox:</strong> A flash in the center of a moving train hits both ends simultaneously for an observer on the train. To a ground observer, the back wall moves toward the light and the front wall away, so the light hits the back wall first.</li>
+                </ul>
+
+                <h3>37.3 & 37.4 Relativity of Time and Length</h3>
+                <table>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Variables</th>
+                        <th>Formula</th>
+                        <th>Implication</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Time Dilation</strong><br>Moving clocks tick more slowly.</td>
+                        <td><strong>&Delta;t₀ (Proper Time):</strong> Time between events at the same location.<br><strong>&Delta;t (Dilated Time):</strong> Time measured by observer moving at relative speed <em>u</em>.</td>
+                        <td><span class="formula">&Delta;t = &gamma;&Delta;t₀</span><br><br><span class="formula">&gamma; = 1 / &radic;(1 - u²/c²)</span></td>
+                        <td>Because <em>u &lt; c</em>, &gamma; &ge; 1, so &Delta;t &ge; &Delta;t₀.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Length Contraction</strong><br>Moving objects are measured to be shorter.</td>
+                        <td><strong>l₀ (Proper Length):</strong> Length measured at rest relative to object.<br><strong>l (Contracted Length):</strong> Length measured by a moving observer.</td>
+                        <td><span class="formula">l = l₀ / &gamma;</span></td>
+                        <td>Contraction occurs <em>only</em> parallel to the direction of relative motion.</td>
+                    </tr>
+                </table>
+
+                <h3>37.5 The Lorentz Transformations</h3>
+                <p>Mathematical equations translating space/time coordinates between an inertial frame S and frame S' moving at velocity <em>u</em> along the x-axis.</p>
+                <ul>
+                    <li><strong>Coordinate Transformations:</strong>
+                        <br><span class="formula">x' = &gamma;(x - ut)</span> | <span class="formula">y' = y</span> | <span class="formula">z' = z</span> | <span class="formula">t' = &gamma;(t - ux/c²)</span>
+                    </li>
+                    <li><strong>Relativistic Velocity Addition:</strong>
+                        <br><span class="formula">v<sub>x</sub> = (v<sub>x'</sub> + u) / (1 + (u v<sub>x'</sub>)/c²)</span>
+                        <br><em>Note: If v<sub>x'</sub> = c, the formula yields v<sub>x</sub> = c.</em>
+                    </li>
+                </ul>
+
+                <h3>37.6 The Doppler Effect for Electromagnetic Waves</h3>
+                <table>
+                    <tr>
+                        <th>Scenario</th>
+                        <th>Frequency Shift</th>
+                        <th>Formulas</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Approaching (Blueshift)</strong></td>
+                        <td>Frequency increases</td>
+                        <td><span class="formula">f = f₀ &radic;((c+u)/(c-u))</span><br><span class="formula">&lambda; = &lambda;₀ &radic;((c-u)/(c+u))</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Moving Apart (Redshift)</strong></td>
+                        <td>Frequency decreases</td>
+                        <td><span class="formula">f = f₀ &radic;((c-u)/(c+u))</span><br><span class="formula">&lambda; = &lambda;₀ &radic;((c+u)/(c-u))</span></td>
+                    </tr>
+                </table>
+
+                <h3>37.7 Relativistic Momentum</h3>
+                <p>Classical momentum is not conserved at high speeds. The modified formula requires infinite force to accelerate mass to <em>c</em>.</p>
+                <div class="formula">p = mv / &radic;(1 - v²/c²) = &gamma;mv</div>
+
+                <h3>37.8 Relativistic Work and Energy</h3>
+                <table>
+                    <tr>
+                        <th>Energy Type</th>
+                        <th>Formula</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Rest Energy (E₀)</strong></td>
+                        <td><span class="formula">E₀ = mc²</span></td>
+                        <td>Energy possessed purely by having mass, even at rest.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Energy (E)</strong></td>
+                        <td><span class="formula">E = &gamma;mc²</span></td>
+                        <td>Sum of rest energy and kinetic energy.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relativistic Kinetic Energy (K)</strong></td>
+                        <td><span class="formula">K = E - E₀ = (&gamma; - 1)mc²</span></td>
+                        <td>Work done to accelerate from rest to speed v.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Energy-Momentum Relation</strong></td>
+                        <td><span class="formula">E² = (pc)² + (mc²)²</span></td>
+                        <td>Applies to massless particles too (if m=0, E = pc).</td>
+                    </tr>
+                </table>
+
+                <h3>37.9 Newtonian Mechanics and Relativity</h3>
+                <p><strong>The Correspondence Principle:</strong> Special relativity must agree with Newtonian mechanics at everyday low speeds (v &Lt; c). Using binomial expansion, K = (&gamma;-1)mc² simplifies perfectly to K = &frac12;mv².</p>
+
+                <hr style="margin: 50px 0; border: none; border-top: 2px dashed rgba(99, 102, 241, 0.3);">
+
+                <h2>Chapter 38: Photons: Light Waves Behaving as Particles</h2>
+                <p>Experiments showed light also behaves as discrete quantized packets of energy called photons.</p>
+
+                <h3>38.1 Light Absorbed as Photons: The Photoelectric Effect</h3>
+                <ul>
+                    <li><strong>Phenomenon:</strong> Emission of photoelectrons from a metal surface when light shines on it.</li>
+                    <li><strong>Classical Failures:</strong> Predicted intense light would increase kinetic energy (false: it increases number of electrons). Predicted any frequency would work if given time (false: emission is instantaneous but needs a threshold frequency).</li>
+                    <li><strong>Einstein's Model (1905):</strong> Energy of a photon is proportional to frequency: <span class="formula">E = hf = hc/&lambda;</span> (h = 6.626 &times; 10⁻³⁴ J&middot;s).</li>
+                    <li><strong>Photoelectric Equation:</strong> <span class="formula">K<sub>max</sub> = hf - &Phi;</span> (where &Phi; is the Work Function: minimum binding energy).</li>
+                    <li><strong>Stopping Potential (V₀):</strong> <span class="formula">K<sub>max</sub> = eV₀</span></li>
+                    <li><strong>Threshold Frequency (f₀):</strong> <span class="formula">f₀ = &Phi; / h</span></li>
+                </ul>
+
+                <h3>38.2 Light Emitted as Photons: X-Ray Production</h3>
+                <ul>
+                    <li><strong>Phenomenon:</strong> Inverse of photoelectric effect. Accelerated electrons slam into metal, converting kinetic energy to X-ray photons.</li>
+                    <li><strong>Bremsstrahlung (Braking Radiation):</strong> Continuous spectrum emitted as electrons decelerate.</li>
+                    <li><strong>Duane-Hunt Limit (Cutoff Wavelength &lambda;<sub>min</sub>):</strong> Shortest wavelength occurs when 100% of kinetic energy transfers to one photon. <span class="formula">&lambda;<sub>min</sub> = hc / eV</span></li>
+                </ul>
+
+                <h3>38.3 Light Scattered as Photons: Compton Scattering & Pair Production</h3>
+                <ul>
+                    <li><strong>Compton Scattering (1923):</strong> X-rays scattered off targets have longer wavelengths (lower energy). Modeled as elastic collision between photon and stationary electron.</li>
+                    <li><strong>Compton Shift Equation:</strong> <span class="formula">&Delta;&lambda; = &lambda;' - &lambda; = (h/mc)(1 - cos&phi;)</span><br>
+                    <em>(Where h/mc = 2.426 &times; 10⁻¹² m is the Compton wavelength of the electron).</em></li>
+                    <li><strong>Pair Production:</strong> E=mc² in action. High-energy photon (≥ 1.022 MeV) near a massive nucleus vanishes, creating an electron (e⁻) and a positron (e⁺).</li>
+                </ul>
+
+                <h3>38.4 Wave-Particle Duality, Probability, and Uncertainty</h3>
+                <ul>
+                    <li><strong>De Broglie Wavelength:</strong> Particles act as waves. <span class="formula">&lambda; = h / p = h / mv</span></li>
+                    <li><strong>Probability (Max Born):</strong> Wave function square modulus gives probability distribution of finding the particle.</li>
+                    <li><strong>Heisenberg Uncertainty Principle:</strong> Cannot simultaneously know absolute precision of conjugate variables.
+                        <ul>
+                            <li>Position/Momentum: <span class="formula">&Delta;x &Delta;p<sub>x</sub> &ge; &hbar;/2</span></li>
+                            <li>Energy/Time: <span class="formula">&Delta;E &Delta;t &ge; &hbar;/2</span></li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- MCQ MENU -->
+            <section id="mcq-menu" class="section">
+                <div class="menu-header">
+                    <h2 class="menu-title">Multiple Choice Practice</h2>
+                    <p class="menu-subtitle">Select a difficulty level to begin the test.</p>
+                </div>
+                <div class="grid" id="mcq-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- MCQ QUIZ (ONE ITEM AT A TIME) -->
+            <section id="mcq-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Categories</button>
+                <div class="progress-container">
+                    <div id="mcq-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="mcq-question-text" class="question-box">Loading...</div>
+                <div id="mcq-options" class="options-grid"></div>
+                <div class="footer">
+                    <div id="mcq-feedback" class="feedback"></div>
+                    <button id="mcq-action-btn" class="btn">Next Question ➜</button>
+                </div>
+            </section>
+
+            <!-- IDENT MENU -->
+            <section id="ident-menu" class="section">
+                <div class="menu-header">
+                    <h2 class="menu-title">Identification Topics</h2>
+                    <p class="menu-subtitle">Fill-in-the-blank practice separated by chapter.</p>
+                </div>
+                <div class="grid" id="ident-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- IDENT QUIZ (ONE ITEM AT A TIME) -->
+            <section id="ident-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Categories</button>
+                <div class="progress-container">
+                    <div id="ident-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="ident-question-text" class="question-box">Loading...</div>
+                <div class="ident-input-group">
+                    <input type="text" id="ident-input" placeholder="Type your answer here..." autocomplete="off">
+                </div>
+                
+                <div id="ident-answer" class="ident-answer"></div>
+
+                <div id="self-grade-container" class="self-grade-container">
+                    <p>Did you get it right?</p>
+                    <div class="grade-btn-group">
+                        <button class="grade-btn yes" id="btn-yes" onclick="handleIdentSelfGrade(true)">Yes (+1 Point)</button>
+                        <button class="grade-btn no" id="btn-no" onclick="handleIdentSelfGrade(false)">No</button>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div style="flex:1"></div>
+                    <button id="ident-action-btn" class="btn" style="display:block;">Reveal Answer</button>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section id="results-view" class="section">
+                <div class="results-container">
+                    <h2 style="margin-bottom: 20px; font-size: 2.2rem; border: none; color: var(--dark-primary);">Section Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score" class="score-val">0</span>
+                        <span class="score-label">POINTS</span>
+                    </div>
+                    <p id="result-msg" style="margin-bottom: 30px; font-size: 1.2rem; color: var(--text-secondary);">Well done!</p>
+                    <button class="btn" style="display:inline-block;" onclick="goBackToMenu()">Back to Categories</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA (Extracted precisely from PDF contents) ---
+        const mcqData = {
+            "Remembering": [
+                { q: "Which of the following statements best describes one of Einstein's postulates of special relativity?", o: ["The speed of light in vacuum is the same in all inertial frames of reference.", "The laws of physics are different depending on the inertial reference frame.", "Time flows at the same absolute rate for all observers regardless of their motion.", "The speed of light in vacuum depends on the velocity of the light source.", "Length contraction occurs only for objects accelerating close to the speed of light."], a: 0 },
+                { q: "In special relativity, the term \"proper time\" refers to the time interval measured by an observer who:", o: ["is moving at the speed of light relative to the events being measured.", "is at rest relative to the events and sees them occur at the same location in space.", "is in an accelerating reference frame relative to the observed events.", "observes the two events occurring at widely separated locations.", "measures the longest possible time interval between the two events."], a: 1 },
+                { q: "Which of the following equations correctly represents the total relativistic energy E of a particle with rest mass m moving at speed v?", o: ["E = mc²", "E = γmc²", "E = ½mv²", "E = (γ - 1)mc²", "E = pc"], a: 1 },
+                { q: "The physical phenomenon where an object's measured length is shorter when it is moving relative to an observer than when it is at rest is known as:", o: ["Time dilation", "Relativistic momentum", "The Doppler effect", "Length contraction", "The twin paradox"], a: 3 },
+                { q: "For a particle of rest mass m moving at a relativistic speed v, its relativistic momentum p is given by which of the following expressions?", o: ["p = mv", "p = ½mv²", "p = mc", "p = m/v", "p = mv / √(1 - v²/c²)"], a: 4 },
+                { q: "According to the relativistic velocity addition formulas, what happens when an object moving at the speed of light c in one inertial frame is observed from a second inertial frame moving at a constant speed u?", o: ["The object's speed is measured as c + u.", "The object's speed is still measured as exactly c.", "The object's speed is measured as c - u.", "The object's speed is measured as √(c² - u²).", "The object's speed approaches infinity."], a: 1 },
+                { q: "In the context of the photoelectric effect, what is meant by the \"work function\" of a material?", o: ["The maximum kinetic energy of the emitted photoelectrons.", "The rate at which photoelectrons are emitted from the surface.", "The minimum amount of energy required to remove an electron from the surface.", "The total energy of the incoming incident photon.", "The stopping potential applied to prevent electron emission."], a: 2 },
+                { q: "What is the fundamental relationship between the energy E of a photon and its frequency f, according to the Planck-Einstein relation?", o: ["E = h/f", "E = hf²", "E = f/h", "E = hf", "E = hλ"], a: 3 },
+                { q: "Which of the following experiments or phenomena provides direct evidence that a photon possesses momentum, despite having zero rest mass?", o: ["Thermionic emission", "Young's double-slit interference", "Total internal reflection", "The continuous X-ray spectrum", "Compton scattering"], a: 4 },
+                { q: "According to the Heisenberg uncertainty principle, it is fundamentally impossible to simultaneously measure which of the following pairs of physical observables with absolute precision?", o: ["Position and momentum", "Mass and velocity", "Energy and temperature", "Wavelength and frequency", "Charge and mass"], a: 0 },
+                { q: "In the phenomenon of pair production, which of the following describes the fundamental process?", o: ["A high-energy photon interacts with a nucleus and converts its energy into an electron and a positron.", "An electron and a positron collide, completely transforming their mass into two high-energy photons.", "A photon splits into two lower-energy photons upon scattering off an atomic electron.", "An unstable atomic nucleus emits an electron and an antineutrino to reach a lower energy state.", "Two protons fuse together at high speeds, emitting a positron and a gamma ray."], a: 0 },
+                { q: "According to the photon model of light, the maximum kinetic energy of photoelectrons emitted in the photoelectric effect depends only on the material's work function and which of the following properties of the incident light?", o: ["Its intensity (brightness)", "Its speed in a vacuum", "Its polarization state", "Its frequency", "Its angle of incidence"], a: 3 },
+                { q: "Which principle states that the laws of physics are exactly the same in all inertial frames of reference?", o: ["The Principle of Relativity", "The Heisenberg Uncertainty Principle", "The Correspondence Principle", "The Principle of Equivalence", "The Galilean Transformation Principle"], a: 0 },
+                { q: "In special relativity, if two spatially separated events occur simultaneously in one inertial reference frame, how do they appear in another inertial frame moving relative to the first?", o: ["They will always be simultaneous in any inertial frame.", "They are not necessarily simultaneous.", "They will occur at the exact same location.", "Their time order will remain constant, though the interval changes.", "They will violate causality."], a: 1 },
+                { q: "Relativistic length contraction for an object occurs only in which specific direction?", o: ["Perpendicular to the direction of relative motion.", "In all three spatial dimensions equally.", "Parallel to the direction of relative motion.", "Radially outward from the center of mass.", "Opposite to the direction of gravity."], a: 2 },
+                { q: "What is the fundamental expression for the rest energy of a massive particle?", o: ["E = hf", "E = γmc²", "E = pc", "E = mc²", "E = ½mv²"], a: 3 },
+                { q: "The specific minimum frequency of light required to eject electrons from a target metal is known as the:", o: ["Threshold frequency", "Cutoff frequency", "Resonance frequency", "Stopping frequency", "Compton frequency"], a: 0 },
+                { q: "The continuous radiation emitted when fast-moving electrons are rapidly decelerated by a target nucleus is called 'Bremsstrahlung', which translates to:", o: ["Thermal radiation", "Braking radiation", "Characteristic radiation", "Pair radiation", "Scattered radiation"], a: 1 },
+                { q: "In the Compton scattering experiment, an incident photon scatters off of:", o: ["An atomic nucleus", "A tightly bound inner-shell proton", "A loosely bound or free electron", "Another photon", "A positron"], a: 2 },
+                { q: "Which equation correctly describes the momentum of a single photon?", o: ["p = mc", "p = ½mv", "p = hf", "p = h/λ", "p = γmv"], a: 3 },
+                { q: "According to the relativistic Doppler effect, an electromagnetic wave emitted from a source moving away from an observer is shifted toward:", o: ["Longer wavelengths (redshift)", "Shorter wavelengths (blueshift)", "Higher frequencies", "A larger rest mass", "A faster propagation speed"], a: 0 },
+                { q: "The Correspondence Principle requires that relativistic mechanics must yield the same mathematical results as classical Newtonian mechanics in the limit where:", o: ["v → c", "v ≪ c", "The mass approaches zero", "Gravity is infinitely strong", "The wavelength is very small"], a: 1 }
+            ],
+            "Understanding": [
+                { q: "According to the postulates of special relativity, if you measure the speed of light from a flashlight while moving directly toward the source at half the speed of light, how will your measurement compare to that of an observer at rest relative to the source?", o: ["You will measure the same speed of light as the stationary observer.", "You will measure the speed of light to be 50% faster than the stationary observer.", "You will measure the speed of light to be 50% slower than the stationary observer.", "The speed you measure depends entirely on the specific frequency of the light emitted.", "The speed you measure will be slightly less due to the effects of time dilation."], a: 0 },
+                { q: "Two events are observed to happen simultaneously in one inertial reference frame. If these events occur at different spatial locations along the direction of relative motion, how will they be perceived in a second inertial frame moving relative to the first?", o: ["They will always appear simultaneous regardless of the frame's relative velocity.", "They will not be simultaneous, and the observed order depends on the direction of relative motion.", "They will not be simultaneous, but the event with the higher spatial coordinate will always happen first.", "They will appear simultaneous only if the second frame is moving much slower than the speed of light.", "They will appear to happen at the exact same spatial location in the second frame."], a: 1 },
+                { q: "A clock is moving at a constant, highly relativistic speed relative to a stationary observer. How does the observer perceive the time intervals measured by the moving clock compared to their own identical clock?", o: ["The moving clock appears to tick faster because of length contraction.", "Both clocks appear to tick at the exact same rate due to the principle of relativity.", "The moving clock appears to tick slower, meaning the time interval between its ticks is longer.", "The moving clock's tick rate fluctuates periodically depending on its current distance from the observer.", "The moving clock appears to tick slower only when it is moving directly away from the observer."], a: 2 },
+                { q: "A spaceship is measured to have a certain proper length when at rest on Earth. When the spaceship travels at a relativistic speed past Earth, an observer on Earth measures its length. Which of the following describes the measured length?", o: ["The length is measured to be shorter, but only in the directions perpendicular to the motion.", "The length is measured to be longer in the direction of motion due to relativistic stretching.", "The length remains unchanged because proper length is an absolute invariant across all frames.", "The length is measured to be shorter strictly along the dimension parallel to its direction of motion.", "The length is measured to be zero once the spaceship approaches the speed of light."], a: 3 },
+                { q: "When comparing the Lorentz transformations of special relativity to the classical Galilean transformations, what happens to the Lorentz equations in the limit where relative velocities are much smaller than the speed of light?", o: ["The Lorentz equations yield values that are exactly twice the Galilean values.", "The Lorentz equations break down mathematically and give imaginary results.", "The Lorentz equations indicate that time dilation becomes the only dominant effect.", "The Lorentz equations imply that lengths expand instead of contract.", "The Lorentz equations naturally reduce to the standard Galilean transformations."], a: 4 },
+                { q: "As an object's speed approaches the speed of light in a vacuum, what happens to its relativistic momentum and the kinetic energy required to accelerate it further?", o: ["Its momentum approaches infinity, and an infinite amount of work is required to accelerate it to the speed of light.", "Its momentum approaches a maximum finite value equal to its rest mass times the speed of light.", "Its momentum drops to zero, making it impossible to apply any further effective force.", "Its required kinetic energy becomes negative, meaning the object begins to accelerate itself.", "Its momentum increases linearly with velocity, exactly as predicted by Newtonian mechanics."], a: 0 },
+                { q: "The equation E = mc² introduces the concept of \"rest energy.\" What does this concept imply about the relationship between mass and energy?", o: ["Mass and energy are independent properties that can never be converted into one another.", "Mass can only be converted into energy if the object is traveling exactly at the speed of light.", "The mass of an object is a direct, intrinsic measure of its total energy content even when it is stationary.", "An object only has energy when it is in motion, meaning rest energy is merely a theoretical constant.", "Energy can be created from nothing as long as the object has a non-zero rest mass."], a: 2 },
+                { q: "The relativistic Doppler effect for light differs conceptually from the classical Doppler effect for sound. Which of the following correctly describes a key reason for this difference?", o: ["Light requires a physical medium (the ether) to propagate, whereas sound does not.", "The relativistic Doppler formula must account for the time dilation experienced by the moving source.", "The classical Doppler effect only applies to transverse waves, not longitudinal waves.", "Light waves physically change their speed depending on the relative motion of the source and observer.", "The relativistic effect only causes blue shifts, whereas the classical effect causes only red shifts."], a: 1 },
+                { q: "In the photoelectric effect, if the intensity (brightness) of the incident light is increased while keeping its frequency constant and above the threshold frequency, how does the emission of photoelectrons change?", o: ["The maximum kinetic energy of the emitted photoelectrons increases proportionally.", "The threshold frequency of the target metal surface decreases.", "The time delay before the first photoelectrons are emitted increases.", "The number of photoelectrons emitted per second increases, but their maximum kinetic energy remains the same.", "The work function of the target material is gradually reduced by the brighter light."], a: 3 },
+                { q: "Why does a specific metal surface only emit photoelectrons when illuminated by light above a certain \"threshold frequency\"?", o: ["Light with a lower frequency moves too slowly to strike the electrons with enough mechanical force.", "Lower frequency light waves undergo destructive interference before reaching the metal surface.", "Individual photons must have energy greater than or equal to the metal's work function to liberate an electron.", "The electrons need time to absorb enough low-frequency continuous waves, creating a delay rather than a threshold.", "Above the threshold frequency, the metal physically heats up enough to undergo thermionic emission."], a: 2 },
+                { q: "According to the photon model of light, how is the classical concept of light wave \"intensity\" fundamentally reinterpreted?", o: ["Intensity is determined by the speed at which the individual photons are traveling.", "Intensity corresponds to the physical size or volume of the individual photons.", "Intensity is equivalent to the frequency of the individual photons multiplied by the speed of light.", "Intensity depends solely on the polarization angle of the incident photons.", "Intensity is directly related to the number of photons striking a unit area per second."], a: 4 },
+                { q: "When fast-moving electrons strike a metal target in an X-ray tube, a continuous spectrum of X-rays is produced. What is the fundamental mechanism responsible for this continuous \"bremsstrahlung\" radiation?", o: ["The rapid deceleration of the incident electrons as they are deflected by strong electric fields of atomic nuclei.", "The excitation and subsequent de-excitation of the target metal's innermost electrons.", "The complete annihilation of the incident electrons upon contact with the target atoms.", "The radioactive decay of the target nuclei induced by the intense electron bombardment.", "The thermal heating of the target material causing it to glow brilliantly in the X-ray spectrum."], a: 0 },
+                { q: "In the production of X-rays via electron bombardment, why is there a sharp, distinct cut-off wavelength in the continuous X-ray spectrum?", o: ["The X-ray tube cannot physically contain waves shorter than the cut-off wavelength due to its geometry.", "It corresponds to the scenario where an incident electron transfers all of its initial kinetic energy into a single photon.", "The target material becomes entirely transparent to photons with wavelengths shorter than the cut-off.", "Electrons reaching the target automatically reflect back if they try to emit higher frequencies.", "It is the wavelength at which X-rays transition into gamma rays, which cannot be produced by electron deceleration."], a: 1 },
+                { q: "In Compton scattering, an X-ray photon collides with a loosely bound electron. What happens to the wavelength of the scattered photon compared to the incident photon?", o: ["The scattered wavelength is always exactly identical to the incident wavelength.", "The scattered wavelength is shorter because the photon gains kinetic energy from the electron.", "The scattered wavelength is longer, indicating that the photon has lost energy to the electron.", "The scattered wavelength becomes zero as the photon is completely absorbed by the electron.", "The scattered wavelength oscillates between being longer and shorter depending on the incident light intensity."], a: 2 },
+                { q: "Pair production is a process where a high-energy photon converts into an electron and a positron. Which of the following conditions is an absolute requirement for this process to occur?", o: ["The process can only happen in a perfect vacuum completely isolated from any other matter.", "The incident photon must have a frequency below the threshold of visible light.", "The photon must collide directly with another photon of equal and opposite momentum.", "The photon's initial energy must be at least equal to the combined rest energy of the electron and positron.", "The process requires the presence of an external strong magnetic field to pull the resulting pair apart."], a: 3 },
+                { q: "Although a photon has no rest mass, it firmly possesses momentum. How is the momentum of a photon conceptually related to its wave properties?", o: ["Momentum is directly proportional to the photon's wavelength.", "Momentum is inversely proportional to the photon's wavelength.", "Momentum is determined solely by the amplitude of the corresponding electromagnetic wave.", "Momentum relies on the phase difference between the oscillating electric and magnetic fields.", "Momentum is directly proportional to the square of the photon's operational frequency."], a: 1 },
+                { q: "Which of the following statements best describes how the wave and particle models of light complement each other in modern physics?", o: ["Light travels as a particle through space but is absorbed and emitted as a continuous wave.", "The particle model replaces the wave model entirely; waves are merely an illusion.", "High-frequency electromagnetic radiation behaves exclusively as waves, while low-frequency behaves exclusively as particles.", "Light behaves as a particle in a vacuum but as a wave when traveling through physical media.", "The wave model excellently explains light propagation and interference, while the particle model excellently explains emission and absorption."], a: 4 },
+                { q: "Special relativity dictates that massless particles must travel at the speed of light. How does this requirement beautifully align with the quantum model of the photon?", o: ["Photons travel at the speed of light and their entire energy is tied strictly to their momentum, rather than rest mass.", "Photons actually possess a tiny rest mass, allowing them to travel slightly below the speed of light.", "The photon model proves that the speed of light is not constant, thereby overriding special relativity.", "Photons do not possess momentum, which perfectly satisfies the relativistic momentum equation for zero mass.", "Special relativity only applies to particles with mass, so photons are entirely exempt from its principles."], a: 0 },
+                { q: "Why is the relativity of simultaneity conceptually crucial to the overall framework of special relativity?", o: ["It resolves apparent paradoxes involving length contraction and time dilation by demonstrating that time is not absolute across frames.", "It proves that mechanical waves travel faster in a vacuum than electromagnetic waves.", "It allows causality to be broken.", "It implies that length contraction only applies to biological entities.", "It is required to make the Galilean velocity transformations mathematically viable."], a: 0 },
+                { q: "Proper time is a unique and essential invariant in special relativity. It is uniquely defined as the time interval measured by an observer:", o: ["Moving continuously at exactly the speed of light.", "For whom the two boundary events occur at the exact same spatial location.", "Who uses an atomic clock calibrated to Earth's rotation.", "Who measures the events occurring in two entirely different star systems simultaneously.", "Who experiences the maximum possible time dilation."], a: 1 },
+                { q: "Conceptually, how do the Lorentz transformations behave as the relative velocity between reference frames approaches the speed of light (v → c)?", o: ["The equations simplify strictly into classical Newtonian mechanics.", "The factor γ approaches zero, halting all relativistic effects.", "The factor γ approaches infinity, making contracted lengths approach zero and dilated time intervals infinitely long.", "Time and space coordinates completely flip orientations in spacetime.", "Both mass and energy simultaneously drop to absolute zero."], a: 2 },
+                { q: "The classical definition of momentum (p=mv) must be heavily modified at relativistic speeds primarily because:", o: ["An object's physical volume expands at high speeds, altering its density.", "Classical momentum doesn't apply to electrically charged particles.", "If p=mv held true, applying a constant continuous force could easily accelerate a massive object past the speed of light.", "Momentum at high speeds transforms directly into a vector field.", "Mass naturally disappears at v=0.5c."], a: 2 },
+                { q: "According to relativistic dynamics, the kinetic energy of a particle is best understood as the difference between:", o: ["Its total relativistic energy and its invariant rest energy.", "Its potential energy and its gravitational energy.", "Its relativistic momentum and its rest mass.", "The speed of light squared and its relative velocity squared.", "Its final proper time and initial proper time."], a: 0 },
+                { q: "Why does the classical wave theory of light completely fail to explain the instantaneous nature of electron emission in the photoelectric effect?", o: ["Classical waves travel faster than the speed of light, ejecting electrons prematurely.", "A low-intensity classical wave would spread its energy too thinly, taking a significant macroscopic amount of time to accumulate enough energy to free an electron.", "Classical waves naturally attract electrons deeper into the atomic nucleus.", "Waves lack the necessary polarization to interact with metallic surfaces.", "Classical waves cannot propagate through the perfect vacuum."], a: 1 },
+                { q: "In the continuous X-ray spectrum generated by an X-ray tube, decreasing the accelerating voltage will have what conceptual effect?", o: ["It will completely stop the production of characteristic X-rays but increase Bremsstrahlung.", "It will turn the emitted X-rays into gamma rays.", "It will increase the minimum cutoff wavelength of the emitted continuous spectrum.", "It will cause the electrons to accelerate faster toward the target.", "It will decrease the threshold frequency of the target metal."], a: 2 },
+                { q: "In Compton scattering, the theoretical shift in wavelength (Δλ) depends on the scattering angle but is notably independent of what parameter?", o: ["Planck's constant.", "The rest mass of the electron it scatters from.", "The speed of light in a vacuum.", "The incident photon's initial wavelength.", "The observation that momentum is conserved."], a: 3 },
+                { q: "The process of pair production cannot possibly occur in perfectly empty space far from any matter because:", o: ["Energy and momentum cannot be simultaneously conserved without a nearby massive particle (like a heavy nucleus) to absorb the recoil momentum.", "Empty space absorbs all the required incident energy.", "Photons lose their energy spontaneously over long distances.", "A strong magnetic field is required to manufacture the antimatter.", "There is no medium to support the incoming light wave."], a: 0 },
+                { q: "In the context of wave-particle duality, Max Born interpreted the wave function (Ψ) of a quantum particle fundamentally as:", o: ["A physical smearing of the particle's mass across all space.", "A mathematical tool where its square modulus dictates the probability density of finding the particle at a specific position and time.", "An electromagnetic field generated by the particle's spin.", "The exact deterministic trajectory the particle will follow through space.", "The precise temperature distribution of the particle."], a: 1 }
+            ],
+            "Application & Analysis": [
+                { q: "Spaceship A moves at a speed of 0.5c relative to Earth in the positive x-direction. Spaceship B moves in the negative x-direction at a speed of 0.5c relative to Earth. Using relativistic velocity addition, what is the speed of Spaceship B as measured by an observer on Spaceship A?", o: ["0.8c", "1.0c", "0.25c", "0.5c", "1.25c"], a: 0 },
+                { q: "A subatomic particle is created in the upper atmosphere and travels straight down toward Earth at 0.99c. From the particle's frame of reference, how does the thickness of the Earth's atmosphere compare to the thickness measured by a stationary observer on the ground?", o: ["It is longer by a factor of γ.", "It is shorter by a factor of γ.", "It is identical because the relative speed is symmetric.", "It is zero because the particle travels at nearly the speed of light.", "It expands due to the relativistic Doppler effect."], a: 1 },
+                { q: "An electron is accelerated from rest until its total relativistic energy is exactly four times its rest energy. What is the approximate ratio of its kinetic energy to its rest energy?", o: ["1", "2", "3", "4", "0.25"], a: 2 },
+                { q: "Two identical particles, each with a rest mass m, collide head-on and stick together to form a new single particle. Before the collision, each particle is moving at a speed of 0.6c relative to the laboratory frame. What is the rest mass of the newly formed particle?", o: ["2.5m", "2.0m", "1.25m", "0m", "5.0m"], a: 0 },
+                { q: "A distant galaxy is moving away from Earth at a speed such that a specific atomic spectral line, normally observed at 400 nm in a laboratory, is observed at 600 nm by astronomers. Which of the following describes the relativistic speed u of the galaxy relative to Earth?", o: ["u = 1/3 c", "u = 2/3 c", "u = 5/13 c", "u = 3/5 c", "u = 9/13 c"], a: 2 },
+                { q: "A particle with rest mass m is accelerated from rest to a speed of 0.8c. What is the total work done on the particle by the net force?", o: ["1/3 mc²", "2/3 mc²", "5/3 mc²", "4/5 mc²", "1/2 mc²"], a: 1 },
+                { q: "In a photoelectric experiment, light of frequency f illuminates a metal with work function Φ, yielding a stopping potential V₀. If the frequency of the light is exactly doubled to 2f, what happens to the new stopping potential V_new?", o: ["V_new = V₀", "V_new = 2V₀", "V_new = V₀ + Φ/e", "V_new > 2V₀", "V_new < 2V₀"], a: 3 },
+                { q: "An X-ray photon scatters off a free electron initially at rest (Compton scattering). At what scattering angle will the scattered photon experience the maximum possible decrease in energy?", o: ["0 degrees", "90 degrees", "45 degrees", "360 degrees", "180 degrees"], a: 4 },
+                { q: "A laser beam of total power P is directed at a perfectly reflecting mirror at normal incidence. What is the magnitude of the average force exerted on the mirror by the photons?", o: ["P/c", "2P/c", "P/2c", "P/c²", "2P/c²"], a: 1 },
+                { q: "If the accelerating voltage in an X-ray tube is increased by a factor of 3, how does the shortest wavelength (λ_min) in the resulting continuous X-ray spectrum change?", o: ["It increases by a factor of 9.", "It increases by a factor of 3.", "It remains unchanged.", "It decreases by a factor of 3.", "It decreases by a factor of 9."], a: 3 },
+                { q: "An electron and a positron, both initially at rest, annihilate to produce two identical gamma-ray photons traveling in opposite directions. What is the wavelength of each emitted photon expressed in terms of the electron mass m, Planck's constant h, and the speed of light c?", o: ["h / 2mc", "2h / mc", "hc / m", "mc² / h", "h / mc"], a: 4 },
+                { q: "In a photoelectric effect experiment, a graph of stopping potential Vs (y-axis) versus incident light frequency f (x-axis) is plotted. How can Planck's constant h be determined experimentally from this graph?", o: ["By measuring the x-intercept and multiplying by the charge of an electron.", "By taking the y-intercept and dividing it by the charge of an electron.", "By finding the area under the curve and multiplying by the speed of light.", "By calculating the slope of the line and multiplying it by the elementary charge e.", "By dividing the slope of the line by the work function of the metal."], a: 3 },
+                { q: "An astronaut departs Earth traveling at a constant velocity of 0.8c. If exactly 3.0 years pass according to the ship's internal clock (proper time), how much time has passed on Earth for the stationary observers?", o: ["1.8 years", "3.0 years", "5.0 years", "7.5 years", "9.0 years"], a: 2 },
+                { q: "A standard 1.0-meter stick is hurtling through the laboratory at a speed of 0.6c, moving strictly parallel to its own length. What length does a stationary observer in the laboratory measure for the stick?", o: ["1.0 m", "1.25 m", "0.6 m", "0.8 m", "0.4 m"], a: 3 },
+                { q: "A highly advanced distant starship is emitting a communication signal at a specific frequency f. If the starship is moving rapidly away from Earth, the frequency f' observed by Earth's receiving stations will be:", o: ["f' < f due to the relativistic Doppler redshift.", "f' > f due to the relativistic Doppler blueshift.", "f' = f because the speed of light is invariant.", "Unable to be measured due to length contraction blocking the wave.", "f' = 0 as the wave cannot outrun the ship."], a: 0 },
+                { q: "A specific subatomic particle has a total relativistic energy of 5 MeV and a measured momentum of 3 MeV/c. Utilizing the energy-momentum relation, determine its rest mass energy (mc²).", o: ["2 MeV", "4 MeV", "8 MeV", "16 MeV", "34 MeV"], a: 1 },
+                { q: "A beam of light consisting of 5.0 eV photons shines onto a metal surface with a known work function of 2.0 eV. What is the maximum kinetic energy of the resulting ejected photoelectrons?", o: ["7.0 eV", "2.5 eV", "3.0 eV", "10.0 eV", "0.4 eV"], a: 2 },
+                { q: "In an X-ray production facility, what happens mathematically to the minimum cutoff wavelength (λ_min) if the applied accelerating voltage is exactly halved?", o: ["It is quartered.", "It is halved.", "It remains constant.", "It is doubled.", "It quadruples."], a: 3 },
+                { q: "Analyzing the Compton scattering formula, at what precise scattering angle is the resulting wavelength shift exactly equal to the Compton wavelength h/mc?", o: ["90°", "180°", "0°", "45°", "60°"], a: 0 },
+                { q: "During pair annihilation at rest, an electron and a positron completely annihilate to emit two photons. By conserving total energy, what is the exact energy of each single emitted photon?", o: ["Zero, as they cancel out.", "Exactly the rest energy of a single electron.", "Twice the rest energy of a single electron.", "Half the rest energy of a single electron.", "It depends entirely on the ambient temperature."], a: 1 },
+                { q: "Applying the Heisenberg Uncertainty Principle, if the uncertainty in a localized particle's position is experimentally halved, what happens to the theoretical minimum uncertainty in its momentum?", o: ["It is halved.", "It remains the same.", "It doubles.", "It drops to zero.", "It quadruples."], a: 2 },
+                { q: "A spacecraft is plunging directly toward a planet at a speed of 0.99c relative to the planet. The pilot fires a forward-facing laser beam. By applying relativistic velocity addition, at what speed does the planet observe the laser beam approaching?", o: ["1.99c", "0.01c", "0.99c", "c", "Infinity"], a: 3 }
+            ],
+            "Evaluating & Creating": [
+                { q: "Two distinct theoretical models are proposed to explain the observation of short-lived muons reaching the Earth's surface. Model X argues the muons' internal clocks run slower. Model Y argues the distance is contracted. How should a physicist evaluate these two models based on special relativity?", o: ["Both models are physically equivalent and represent the exact same phenomenon observed from two different, equally valid inertial reference frames.", "Model X is valid only for accelerating reference frames, while Model Y applies strictly to inertial frames.", "Model X is correct because time dilation is a measurable physical effect, whereas length contraction is merely an optical illusion.", "Model Y is correct because length contraction affects all observers, whereas time dilation depends on the direction of motion.", "Neither model is fully adequate; a complete explanation requires general relativity and gravitational time dilation."], a: 0 },
+                { q: "A student hypothesizes that if a light source accelerates toward an observer at relativistic speeds, the emitted photons will gain \"rest mass\" due to their increased momentum, allowing them to exert a measurable gravitational pull. Based on special relativity and the photon model, how should this hypothesis be evaluated?", o: ["It is correct because the relativistic momentum equation p=γmv applies to photons, increasing their effective mass.", "It is incorrect because a photon's rest mass remains strictly zero; its increased energy and momentum are purely a result of the relativistic Doppler blue-shift.", "It is correct because the relativistic Doppler effect shifts the photons into the gamma-ray spectrum, where they transition into massive particles.", "It is incorrect because the speed of light is constant, meaning a moving source cannot transfer any additional momentum or energy to the photons.", "It is incorrect because photons only possess momentum when they interact with solid matter, not while propagating in a vacuum."], a: 1 },
+                { q: "An experimenter seeks to definitively distinguish whether an incident beam of high-energy electromagnetic radiation is undergoing the photoelectric effect or Compton scattering upon striking a carbon target. Which of the following experimental criteria represents the most valid way to evaluate which interaction has predominantly occurred?", o: ["Observing whether the target material becomes ionized; ionization only occurs in the photoelectric effect.", "Measuring the speed of the emitted electrons; Compton electrons always travel at the speed of light.", "Detecting the presence of scattered photons with a longer wavelength than the incident beam, which exclusively indicates Compton scattering.", "Measuring the time delay of emission; the photoelectric effect has a measurable macroscopic delay, whereas Compton scattering is instantaneous.", "Observing the total intensity of the outgoing radiation; the photoelectric effect always increases the total intensity of the scattered beam."], a: 2 },
+                { q: "In designing a high-energy X-ray tube, an engineer proposes replacing the traditional electron beam with a beam of protons accelerated through the exact same potential difference V. The engineer argues that their greater mass will produce higher-energy maximum X-ray photons via Bremsstrahlung. Evaluate this engineering proposal.", o: ["The proposal will succeed because the protons' greater rest mass guarantees the emission of heavier, more energetic photons.", "The proposal will succeed because protons undergo less deflection, concentrating all Bremsstrahlung radiation into a higher-energy forward beam.", "The proposal will fail because protons possess a positive charge, which actively prevents them from interacting with the target nuclei's electric fields.", "The proposal will fail to increase the maximum photon energy because the cutoff wavelength limit depends strictly on the accelerating voltage and elementary charge, not the particle's mass.", "The proposal will fail because protons move far too slowly at equivalent kinetic energies to trigger the continuous X-ray spectrum."], a: 3 },
+                { q: "A theoretical framework suggests that an isolated, single high-energy photon traveling in a perfect vacuum could spontaneously decay into an electron-positron pair, provided its energy exceeds 1.022 MeV. Why does standard modern physics reject this specific proposal?", o: ["The energy of 1.022 MeV is fundamentally insufficient; pair production requires at least 2.044 MeV to account for the necessary kinetic energy of the resulting particles.", "Pair production intrinsically violates the conservation of lepton number because it creates two leptons from a single boson.", "An isolated photon always travels strictly below the speed of light in a vacuum, preventing the necessary energy concentration for mass creation.", "The spontaneous process would violate the Heisenberg uncertainty principle by establishing exact simultaneous positions for the new electron and positron.", "The process cannot conserve both total relativistic energy and momentum simultaneously without the presence of a massive secondary body (like an atomic nucleus) to absorb the recoil momentum."], a: 4 },
+                { q: "A stationary spacecraft emits a communication laser with a frequency exactly equal to the threshold frequency of a distant metallic receiver's work function. If the spacecraft begins accelerating directly away from the receiver and continuously emits the laser, how must the receiver's engineers synthesize a solution to maintain the continuous emission of photoelectrons?", o: ["They must replace the receiver with a material possessing a strictly lower work function to account for the decreased energy of the red-shifted photons.", "They must replace the receiver with a material possessing a higher work function to compensate for the relativistic time dilation of the pulses.", "They do not need to change the material, but they must increase the intensity (brightness) of the laser to compensate for the relativistic Doppler shift.", "They must increase the temperature of the receiver to lower its threshold frequency until it mathematically matches the red-shifted light.", "They must apply a strong external magnetic field to accelerate the incoming photons back to their original threshold frequency."], a: 0 },
+                { q: "A physicist claims that a new interference experiment has finally detected the 'ether'-an absolute, stationary background reference frame permeating the universe. Evaluate this claim directly against the established foundational principles.", o: ["The claim is inherently flawed as it directly violates Einstein's first postulate, which establishes that there is no preferred absolute inertial reference frame.", "The claim must be true because light physically requires a mechanical medium to support its transverse wave propagation.", "The claim is plausible only if the laboratory was accelerating close to the speed of light during the measurement.", "The claim violates the Heisenberg Uncertainty Principle by assigning an exact position to the vacuum.", "The claim proves that time dilation is simply a mechanical friction effect from dragging through the ether."], a: 0 },
+                { q: "You are tasked with designing a thought experiment to definitively demonstrate the relativity of simultaneity to a class. Which experimental setup represents the most valid way to evaluate and prove this concept?", o: ["Measuring the orbital decay of a satellite using Earth-bound radar systems.", "Placing light detectors at the exact center of a moving train and on the stationary platform to record lightning strikes hitting the train's front and rear ends.", "Accelerating a single proton in a cyclotron until it emits Bremsstrahlung radiation.", "Shining a laser beam into a prism inside a moving rocket to see if the dispersion angle shifts.", "Dropping two masses simultaneously inside a freely falling elevator."], a: 1 },
+                { q: "An ambitious space engineering team proposes accelerating a massive payload to exactly 1.0c to achieve interstellar travel. Formulate a rigorous physical argument evaluating why this project is fundamentally impossible under special relativity.", o: ["The payload would require a perfect vacuum, which interstellar space does not provide.", "As the payload approaches the speed of light, its physical length expands infinitely, crushing it.", "As the velocity approaches the speed of light, the relativistic energy and momentum approach infinity, thus requiring an infinite energy source to perform the necessary work.", "Reaching the speed of light would cause the payload's charge to neutralize entirely.", "The relativistic Doppler shift would blind the navigation sensors, making steering impossible."], a: 2 },
+                { q: "A laboratory student varies the intensity of light striking a phototube over a massive range but observes zero photoelectrons being emitted. They hastily conclude the phototube's internal wiring is broken. What is a far more scientifically sound evaluation of this scenario?", o: ["The frequency of the incident light is strictly below the target metal's threshold frequency, meaning no single photon has enough energy regardless of total intensity.", "The light source is too close, preventing the waves from properly interfering at the metal's surface.", "The laboratory is moving too slowly relative to the Earth's magnetic field to induce a current.", "The phototube is experiencing severe time dilation, delaying the emission by several hours.", "The emitted electrons are immediately undergoing pair annihilation with ambient positrons."], a: 0 },
+                { q: "When assessing X-ray production data, how do you critically evaluate and differentiate Bremsstrahlung radiation from characteristic X-rays on a spectral graph?", o: ["Bremsstrahlung forms the sharp, discrete intensity peaks, while characteristic X-rays form the wide continuous background.", "Bremsstrahlung forms the wide continuous background curve, while characteristic X-rays appear as sharp, discrete intensity spikes specific to the target's atomic material.", "Characteristic X-rays are only produced when the target is a liquid, while Bremsstrahlung requires a solid target.", "Bremsstrahlung radiation always possesses a lower frequency than any visible light.", "Characteristic X-rays lack momentum, whereas Bremsstrahlung photons carry measurable momentum."], a: 1 },
+                { q: "Formulate the best theoretical reason to explain why the Compton scattering shift is easily observable and measured for high-energy X-rays, but is completely negligible when experimenting with ordinary visible light.", o: ["Visible light travels far too slowly to effectively scatter off electrons.", "Visible light photons have very low momentum compared to electrons, so their fractional change in wavelength upon scattering is mathematically too miniscule to resolve.", "Visible light is instantly absorbed into the nucleus, preventing any scattering from occurring.", "Electrons are entirely transparent to visible light due to their lack of electrical charge.", "The wave theory is correct for visible light, meaning it does not act as a particle that can scatter."], a: 1 },
+                { q: "Defend the modern physics convention of utilizing a single, invariant rest mass (m) rather than teaching the outdated concept of a varying \"relativistic mass\".", o: ["It simplifies calculations by attributing momentum and energy scaling strictly to the Lorentz factor (γ) while preserving mass as a fundamental, invariant property of the particle.", "It proves that mass is completely destroyed when an object moves.", "Relativistic mass requires complex imaginary numbers to calculate properly.", "Invariant mass prevents particles from experiencing length contraction.", "The concept of relativistic mass violates the conservation of electric charge."], a: 0 },
+                { q: "Critique the historical Bohr model of the atom-specifically its assumption of exact, well-defined circular orbits for electrons-using the established principles from Section 38.4.", o: ["Exact circular orbits are impossible because the electrons would travel faster than the speed of light.", "Well-defined orbits imply that an electron's precise position and momentum can be known simultaneously, which directly violates the Heisenberg Uncertainty Principle.", "The Bohr model relies on the ether, which relativity disproves.", "Electrons lack the necessary mass to be influenced by the nucleus's gravity.", "Exact orbits would prevent the atom from absorbing any external photons."], a: 1 },
+                { q: "How must engineers evaluate and apply the interplay of different relativistic theories when designing and programming the timing systems for Global Positioning System (GPS) satellites?", o: ["They must account for special relativistic time dilation combined with general relativistic effects (faster clocks due to being in a weaker gravitational potential).", "They only need to utilize Newtonian mechanics, as satellites move far too slowly for relativity to matter.", "They must program the clocks to stop completely whenever the satellite passes through Earth's shadow to avoid length contraction.", "They must account for the Compton scattering of the radio signals off atmospheric molecules.", "They must use the photoelectric effect to constantly alter the mass of the satellite's internal atomic clock."], a: 0 },
+                { q: "Create a comprehensive synthesis of the strict conservation laws that must all be mathematically satisfied simultaneously during the quantum process of Pair Production.", o: ["Conservation of volume, density, and temperature.", "Conservation of total relativistic energy, conservation of linear vector momentum, and conservation of net electric charge.", "Conservation of threshold frequency, work function, and kinetic energy.", "Conservation of absolute time, proper length, and simultaneity.", "Conservation of Planck's constant, the speed of light, and the electron's rest mass."], a: 1 }
+            ]
+        };
+
+        // Organized Identification Data
+        const identData = {
+            "ch37": {
+                title: "Chapter 37: Relativity",
+                desc: "Postulates, time dilation, length contraction, and relativistic momentum.",
+                items: [
+                    { q: "The postulate stating that the speed of light in a vacuum is exactly the same in all inertial frames of reference.", a: "Einstein's Second Postulate (or Constancy of the Speed of Light)" },
+                    { q: "A reference frame in which an object experiences zero net force and moves at a constant velocity (a non-accelerating frame).", a: "Inertial Frame of Reference" },
+                    { q: "The phenomenon where two spatially separated events that are observed to happen at the exact same time in one reference frame are not simultaneous in a second frame moving relative to the first.", a: "Relativity of Simultaneity" },
+                    { q: "The specific time interval between two events measured by an observer who is at rest relative to those events.", a: "Proper Time" },
+                    { q: "The relativistic effect where a clock moving relative to an observer is measured to tick slower than an identical clock at rest.", a: "Time Dilation" },
+                    { q: "The phenomenon where an object's length is measured to be shorter when it is moving relative to an observer than when it is at rest.", a: "Length Contraction" },
+                    { q: "The mathematical set of coordinate equations used to transform measurements of space and time between two inertial frames moving relative to each other at relativistic speeds.", a: "Lorentz Transformations" },
+                    { q: "The classical set of coordinate equations that relativistic equations mathematically reduce to when velocities are much smaller than the speed of light.", a: "Galilean Transformations" },
+                    { q: "The apparent shift in frequency and wavelength of electromagnetic waves due to the relative motion of the source and the observer.", a: "Relativistic Doppler Effect" },
+                    { q: "The multiplier given by the equation γ = 1/√(1-v²/c²) that determines the magnitude of time dilation and length contraction.", a: "Lorentz Factor" },
+                    { q: "The product of a particle's rest mass, its velocity, and the Lorentz factor (γ), representing its quantity of motion at high speeds.", a: "Relativistic Momentum" },
+                    { q: "The energy an object inherently possesses simply by having mass, mathematically defined as E=mc².", a: "Rest Energy" },
+                    { q: "The sum of a particle's rest energy and its relativistic kinetic energy, represented by E=γmc².", a: "Total Relativistic Energy" },
+                    { q: "The theoretical limit that a massive particle's momentum and required kinetic energy approach as its velocity nears the speed of light.", a: "Infinity" },
+                    { q: "The famous theoretical thought experiment involving two siblings, where one travels to space at relativistic speeds and returns to find the other has aged more significantly.", a: "Twin Paradox" },
+                    { q: "The specific spatial direction in which relativistic length contraction physically occurs.", a: "Parallel to the direction of motion" },
+                    { q: "The principle stating that the fundamental laws of physics are exactly the same in all inertial frames of reference.", a: "Principle of Relativity (or Einstein's First Postulate)" },
+                    { q: "An equation showing that mass and energy are directly related, implying mass is an intrinsic measure of an object's energy content.", a: "Mass-Energy Equivalence" },
+                    { q: "A shift in the spectrum of light toward longer wavelengths when a light source moves away from the observer.", a: "Redshift" },
+                    { q: "A shift in the spectrum of light toward shorter wavelengths when a light source moves toward the observer.", a: "Blueshift" }
+                ]
+            },
+            "ch38": {
+                title: "Chapter 38: Photons & Quantum",
+                desc: "Wave-particle duality, photoelectric effect, and uncertainty.",
+                items: [
+                    { q: "The quantum or particle model of light, representing a discrete packet of electromagnetic energy.", a: "Photon" },
+                    { q: "The emission of electrons from a material when it is illuminated by light of a sufficiently high frequency.", a: "Photoelectric Effect" },
+                    { q: "The minimum amount of energy strictly required to remove an electron from a metal surface.", a: "Work Function" },
+                    { q: "The specific minimum frequency of incident light required to liberate an electron from a material.", a: "Threshold Frequency (or Cut-off Frequency)" },
+                    { q: "The electrical potential applied in an experiment to completely prevent the most energetic emitted electrons from reaching the anode.", a: "Stopping Potential" },
+                    { q: "The fundamental physical constant (h) that directly relates the energy of a photon to its electromagnetic frequency.", a: "Planck's Constant" },
+                    { q: "The particles physically emitted from a metal surface during the photoelectric effect.", a: "Photoelectrons" },
+                    { q: "The continuous spectrum of X-ray radiation produced by the rapid deceleration of fast-moving incident electrons when they strike a target nucleus.", a: "Bremsstrahlung (or Braking Radiation)" },
+                    { q: "The sharp, distinct limit in a continuous X-ray spectrum corresponding to an incident electron transferring all its initial kinetic energy into a single photon.", a: "Cut-off Wavelength (or Minimum Wavelength)" },
+                    { q: "The physical interaction where an X-ray photon collides with a loosely bound electron, losing energy and scattering at a longer wavelength.", a: "Compton Scattering (or Compton Effect)" },
+                    { q: "The fundamental process where a single high-energy photon interacts with a nucleus and converts its energy entirely into an electron and a positron.", a: "Pair Production" },
+                    { q: "The positively charged antimatter counterpart to the electron, created during pair production.", a: "Positron" },
+                    { q: "The exact opposite process of pair production, where an electron and a positron collide and transform their mass entirely into two high-energy photons.", a: "Pair Annihilation" },
+                    { q: "The modern physics concept asserting that light and matter mutually exhibit both wave-like and particle-like characteristics depending on the measurement.", a: "Wave-Particle Duality" },
+                    { q: "The fundamental principle stating it is impossible to simultaneously measure certain pairs of physical observables, such as position and momentum, with absolute precision.", a: "Heisenberg Uncertainty Principle" },
+                    { q: "In the photon model of light, classical \"intensity\" is fundamentally reinterpreted as the number of these striking a unit area per second.", a: "Photons" },
+                    { q: "Despite having exactly zero rest mass, this physical property is firmly possessed by photons, scaling inversely with their wavelength.", a: "Momentum" },
+                    { q: "The specific component of an atom that incident electrons are deflected by to produce Bremsstrahlung radiation.", a: "Atomic Nuclei (or Electric Fields of Atomic Nuclei)" },
+                    { q: "The subatomic particle that gains kinetic energy from an X-ray photon during Compton scattering.", a: "Electron" },
+                    { q: "The absolute minimum energy an incident photon must possess (in MeV) to successfully trigger pair production.", a: "1.022 MeV" },
+                    { q: "According to the photon model, the maximum kinetic energy of a photoelectron depends solely on the material's work function and this specific property of the incident light.", a: "Frequency" },
+                    { q: "Increasing this property of incident light (while keeping frequency constant) increases the number of photoelectrons emitted per second, but not their maximum kinetic energy.", a: "Intensity (or Brightness)" },
+                    { q: "The primary reason why low-frequency classical light waves fail to eject electrons, necessitating the concept of a threshold frequency.", a: "Individual photon energy is less than the work function" },
+                    { q: "The equation E=hf, bridging the particle and wave models of light.", a: "Planck-Einstein Relation" },
+                    { q: "The resulting trajectory/angle of an X-ray photon after colliding with an electron, determining its exact loss in energy.", a: "Scattering Angle" },
+                    { q: "The specific high-energy region of the electromagnetic spectrum where photons possess enough rest energy to spontaneously create electron-positron pairs in the presence of a nucleus.", a: "Gamma Rays" },
+                    { q: "The state of motion of a particle where v=0 and its energy is purely E=mc².", a: "At Rest (or Stationary)" },
+                    { q: "The mathematical symbol (λ) that increases during a Compton scattering event as the photon loses energy to an electron.", a: "Wavelength" },
+                    { q: "The fundamental conservation law (along with conservation of energy) that dictates the mathematical scattering angles in the Compton effect.", a: "Conservation of Momentum" },
+                    { q: "Max Born's interpretation of wave-particle duality, dictating that a wave function only provides this mathematical likelihood of finding a particle at a certain location.", a: "Probability (or Probability Density)" }
+                ]
+            }
+        };
+
+        // State Variables
+        let currentMode = null; // 'mcq' or 'ident'
+        let currentDataSet = null; // Holds the active array of questions
+        let questionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        // Initialize Menus
+        function initMenus() {
+            // MCQ Menu
+            const mcqGrid = document.getElementById('mcq-grid');
+            Object.keys(mcqData).forEach((level) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${level}</h3><p>Practice ${mcqData[level].length} questions in this category.</p>`;
+                card.onclick = () => startMcqQuiz(level);
+                mcqGrid.appendChild(card);
+            });
+
+            // Ident Menu
+            const identGrid = document.getElementById('ident-grid');
+            Object.keys(identData).forEach((key) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${identData[key].title}</h3><p>${identData[key].desc}</p>`;
+                card.onclick = () => startIdentQuiz(key);
+                identGrid.appendChild(card);
+            });
+        }
+        initMenus();
+
+        // Main Navigation Switch
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            // Set active state on main nav buttons
+            if(tabId === 'reviewer') document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            if(tabId === 'mcq-menu') document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            if(tabId === 'ident-menu') document.querySelectorAll('.nav-btn')[2].classList.add('active');
+            
+            document.getElementById('home-icon-btn').style.display = 'none';
+            document.getElementById('live-score').style.display = 'none';
+            document.getElementById('main-content').scrollTop = 0;
+            currentMode = null;
+        }
+
+        // Universal Back Button
+        function goBack() {
+            if (currentMode === 'mcq') {
+                switchMainTab('mcq-menu');
+            } else if (currentMode === 'ident') {
+                switchMainTab('ident-menu');
+            }
+        }
+        
+        // For the end screen button
+        function goBackToMenu() {
+            goBack();
+        }
+
+        // --- MCQ QUIZ LOGIC ---
+        function startMcqQuiz(level) {
+            currentMode = 'mcq';
+            currentDataSet = mcqData[level];
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex'; // Show home icon
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('mcq-quiz').classList.add('active');
+            
+            loadMcqQuestion();
+        }
+
+        function loadMcqQuestion() {
+            hasAnswered = false;
+            const qData = currentDataSet[questionIndex];
+            
+            // UI Reset
+            document.getElementById('mcq-feedback').style.display = 'none';
+            document.getElementById('mcq-action-btn').style.display = 'none';
+            
+            // Progress
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('mcq-progress-fill').style.width = `${percent}%`;
+
+            // Text
+            document.getElementById('mcq-question-text').innerText = `${questionIndex + 1}. ${qData.q}`;
+
+            // Options
+            const container = document.getElementById('mcq-options');
+            container.innerHTML = '';
+
+            qData.o.forEach((optText, i) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `mcq-radio`;
+                radio.value = i;
+                
+                // Auto check answer on selection
+                radio.onchange = () => {
+                    if(!hasAnswered) {
+                        checkMcqAnswer(i, label, qData.a);
+                    }
+                };
+                
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(`${String.fromCharCode(65 + i)}. ${optText}`));
+                container.appendChild(label);
+            });
+            
+            // Setup Next Button
+            const actionBtn = document.getElementById('mcq-action-btn');
+            actionBtn.innerText = 'Next Question ➜';
+            actionBtn.onclick = () => {
+                if (questionIndex < currentDataSet.length - 1) {
+                    questionIndex++;
+                    loadMcqQuestion();
+                } else {
+                    showResults();
+                }
+            };
+        }
+
+        function checkMcqAnswer(selectedIndex, lbl, correctIndex) {
+            hasAnswered = true;
+            const container = document.getElementById('mcq-options');
+            const options = container.querySelectorAll('.option');
+            
+            options.forEach(o => {
+                o.classList.add('disabled');
+                o.classList.remove('selected');
+            });
+            
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(inp => inp.disabled = true);
+
+            const feedbackDiv = document.getElementById('mcq-feedback');
+
+            if(selectedIndex === correctIndex) {
+                feedbackDiv.innerText = 'Correct!';
+                feedbackDiv.className = 'feedback correct';
+                options[selectedIndex].style.borderColor = "var(--correct)";
+                options[selectedIndex].style.background = "var(--correct-bg)";
+                score++;
+                updateScoreBadge();
+            } else {
+                feedbackDiv.innerText = `Incorrect. The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+                feedbackDiv.className = 'feedback incorrect';
+                options[selectedIndex].style.borderColor = "var(--incorrect)";
+                options[selectedIndex].style.background = "var(--wrong-bg)";
+                options[correctIndex].style.borderColor = "var(--correct)";
+                options[correctIndex].style.background = "var(--correct-bg)";
+            }
+            
+            document.getElementById('mcq-action-btn').style.display = 'block';
+        }
+
+        // --- IDENTIFICATION QUIZ LOGIC ---
+        function startIdentQuiz(topicKey) {
+            currentMode = 'ident';
+            currentDataSet = identData[topicKey].items;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex';
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('ident-quiz').classList.add('active');
+            
+            loadIdentQuestion();
+        }
+
+        function loadIdentQuestion() {
+            const qData = currentDataSet[questionIndex];
+            hasAnswered = false; // Using hasAnswered for Ident to track if revealed
+            
+            // Progress
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('ident-progress-fill').style.width = `${percent}%`;
+
+            // Reset UI
+            document.getElementById('ident-question-text').innerText = `${questionIndex + 1}. ${qData.q}`;
+            const inputField = document.getElementById('ident-input');
+            inputField.value = '';
+            inputField.disabled = false;
+            
+            document.getElementById('ident-answer').style.display = 'none';
+            document.getElementById('self-grade-container').style.display = 'none';
+            
+            const actionBtn = document.getElementById('ident-action-btn');
+            actionBtn.style.display = 'block';
+            actionBtn.innerText = 'Reveal Answer';
+            
+            // Set focus
+            setTimeout(() => inputField.focus(), 100);
+
+            actionBtn.onclick = () => {
+                hasAnswered = true;
+                inputField.disabled = true;
+                const ansDiv = document.getElementById('ident-answer');
+                ansDiv.innerText = `Correct Answer: ${qData.a}`;
+                ansDiv.style.display = 'block';
+                
+                document.getElementById('self-grade-container').style.display = 'block';
+                actionBtn.style.display = 'none'; // Hide reveal button, force yes/no
+                
+                // Focus on "Yes" button for quick keyboard flow
+                setTimeout(() => document.getElementById('btn-yes').focus(), 100);
+            };
+        }
+
+        // Bound to the "Yes" / "No" buttons in HTML
+        function handleIdentSelfGrade(isCorrect) {
+            if(isCorrect) {
+                score++;
+                updateScoreBadge();
+            }
+            if (questionIndex < currentDataSet.length - 1) {
+                questionIndex++;
+                loadIdentQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- SHARED UTILS ---
+        function updateScoreBadge() {
+            document.getElementById('live-score').innerText = `Score: ${score} / ${currentDataSet.length}`;
+        }
+
+        function showResults() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const resultsView = document.getElementById('results-view');
+            resultsView.classList.add('active');
+            
+            document.getElementById('final-score').innerText = score;
+            
+            // Push progress to 100% just for visual completion
+            if(currentMode === 'mcq') document.getElementById('mcq-progress-fill').style.width = '100%';
+            if(currentMode === 'ident') document.getElementById('ident-progress-fill').style.width = '100%';
+            
+            const total = currentDataSet.length;
+            const percent = (score / total) * 100;
+            
+            let msg = "Keep reviewing!";
+            if(percent >= 90) msg = "Physics Master!";
+            else if(percent >= 75) msg = "Great understanding!";
+            else if(percent >= 50) msg = "Good effort!";
+            
+            document.getElementById('result-msg').innerText = `${msg} (${score}/${total})`;
+        }
+
+        // Global Enter key for Laptop navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (currentMode === 'mcq') {
+                    if (hasAnswered) {
+                        const actionBtn = document.getElementById('mcq-action-btn');
+                        if (actionBtn.style.display !== 'none') actionBtn.click();
+                    }
+                } else if (currentMode === 'ident') {
+                    const actionBtn = document.getElementById('ident-action-btn');
+                    // If haven't revealed yet, reveal it
+                    if (!hasAnswered && actionBtn.style.display !== 'none') {
+                        actionBtn.click();
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
